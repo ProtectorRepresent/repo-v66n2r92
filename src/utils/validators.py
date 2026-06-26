@@ -3,16 +3,27 @@
 import re
 from typing import Any
 
+__all__ = [
+    "is_valid_email",
+    "is_valid_url",
+    "is_valid_ipv4",
+    "is_valid_phone",
+    "is_strong_password",
+    "is_valid_hex_color",
+    "is_non_empty_string",
+    "is_positive_integer",
+]
+
 
 def is_valid_email(email: str) -> bool:
     """Validate an email address format."""
-    pattern = r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+    pattern = r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$"
     return bool(re.match(pattern, email))
 
 
 def is_valid_url(url: str) -> bool:
     """Validate a URL format."""
-    pattern = r"^https?://[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(/.*)?$"
+    pattern = r"^https?://[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}(/[^\s]*)?$"
     return bool(re.match(pattern, url))
 
 

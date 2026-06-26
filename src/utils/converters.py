@@ -2,6 +2,20 @@
 
 from typing import Any, Dict, List, Optional
 
+__all__ = [
+    "celsius_to_fahrenheit",
+    "fahrenheit_to_celsius",
+    "km_to_miles",
+    "miles_to_km",
+    "kg_to_pounds",
+    "pounds_to_kg",
+    "int_to_roman",
+    "roman_to_int",
+    "flatten_dict",
+    "safe_int",
+    "safe_float",
+]
+
 
 def celsius_to_fahrenheit(celsius: float) -> float:
     """Convert Celsius to Fahrenheit."""
@@ -65,14 +79,24 @@ def roman_to_int(s: str) -> int:
 
 
 def flatten_dict(
-    d: Dict[str, Any], parent_key: str = "", sep: str = "."
+    d: Dict[str, Any],
+    parent_key: str = "",
+    sep: str = ".",
+    max_depth: int = 100,
 ) -> Dict[str, Any]:
-    """Flatten a nested dictionary."""
+    """Flatten a nested dictionary.
+
+    Raises ValueError if nesting exceeds max_depth to prevent stack overflow.
+    """
+    if max_depth <= 0:
+        raise ValueError("Maximum nesting depth exceeded")
     items: List[tuple] = []
     for k, v in d.items():
         new_key = f"{parent_key}{sep}{k}" if parent_key else k
         if isinstance(v, dict):
-            items.extend(flatten_dict(v, new_key, sep).items())
+            items.extend(
+                flatten_dict(v, new_key, sep, max_depth - 1).items()
+            )
         else:
             items.append((new_key, v))
     return dict(items)
